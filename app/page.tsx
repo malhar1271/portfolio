@@ -285,6 +285,12 @@ export default function PortfolioRoulettePage() {
 
   // Pointer drag handlers
   const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch") {
+      targetNormRef.current = {
+        x: (e.clientX / (window.innerWidth || 1)) * 2 - 1,
+        y: (e.clientY / (window.innerHeight || 1)) * 2 - 1,
+      };
+    }
     snapTargetRef.current = null;
     velocityRef.current = 0;
     isDraggingRef.current = true;
@@ -298,6 +304,12 @@ export default function PortfolioRoulettePage() {
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDraggingRef.current) return;
+    if (e.pointerType === "touch") {
+      targetNormRef.current = {
+        x: (e.clientX / (window.innerWidth || 1)) * 2 - 1,
+        y: (e.clientY / (window.innerHeight || 1)) * 2 - 1,
+      };
+    }
     const dx = e.clientX - dragStartX.current;
     if (Math.abs(dx) > 4) hasMovedRef.current = true;
 

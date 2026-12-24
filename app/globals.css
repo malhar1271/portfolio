@@ -457,7 +457,7 @@ body {
 @media (max-width: 680px) {
   .site-page-contact .page-intro h1 { font-size: clamp(44px, 12vw, 72px); }
   .site-page-contact .contact-card { width: 100%; margin-top: 44px; }
-  .site-page-contact .contact-secondary { gap: 48px; margin-top: 36px; }
+  .site-page-contact .contact-secondary { gap: 32px; margin-top: 24px; }
   .site-page-contact .contact-card > div:first-child,
   .site-page-contact .contact-secondary > div { padding-top: 14px; }
 }

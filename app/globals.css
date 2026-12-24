@@ -459,7 +459,9 @@ body {
   .site-page-contact .contact-card { width: 100%; margin-top: 44px; }
   .site-page-contact .contact-secondary { gap: 28px; margin-top: 24px; }
   .site-page-contact .contact-card > div:first-child { padding-top: 14px; }
-  .site-page-contact .contact-secondary > div { padding-top: 0; }
+  .site-page-contact .contact-secondary > div { gap: 8px; padding-top: 0; }
+  .site-page-contact .contact-secondary a,
+  .site-page-contact .contact-secondary p { margin-top: 0; }
 }
 
 .site-page-project .site-content {

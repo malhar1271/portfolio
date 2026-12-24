@@ -187,6 +187,8 @@ body {
 .contact-card { margin-top: clamp(76px, 12vw, 150px); padding: 32px; background: #f3f3f3; }
 .contact-email { display: inline-flex; gap: 16px; align-items: center; margin-top: 16px; font-family: var(--font-geist-sans), Arial, sans-serif; font-size: clamp(24px, 4.2vw, 52px); letter-spacing: -0.065em; color: inherit; text-decoration: none; }
 .contact-email:hover { background-color: #d5ff00; color: #0c0c0c; }
+.contact-link-arrow { display: inline-block; flex: none; width: 0.85em; height: 0.85em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.1em; }
+.contact-secondary .contact-link-arrow { width: 0.8em; height: 0.8em; }
 .contact-secondary { display: flex; gap: clamp(40px, 10vw, 140px); margin-top: 60px; }
 .contact-secondary > div { display: grid; gap: 12px; }
 .contact-secondary a, .contact-secondary p { margin: 0; color: #0c0c0c; font-size: 14px; text-decoration: none; }

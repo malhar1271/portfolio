@@ -16,10 +16,18 @@ export default function ContactPage() {
       <section className="contact-card">
         <div>
           <span className="eyebrow">Email</span>
-          <a className="contact-email" href="mailto:shirurmalhar@gmail.com">shirurmalhar@gmail.com <span aria-hidden="true">↗</span></a>
+          <a className="contact-email" href="mailto:shirurmalhar@gmail.com">
+            shirurmalhar@gmail.com
+            <svg className="contact-link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg>
+          </a>
         </div>
         <div className="contact-secondary">
-          <div><span className="eyebrow">Elsewhere</span><a href="https://www.linkedin.com/in/malhar-shirur-b53707285" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+          <div>
+            <span className="eyebrow">Elsewhere</span>
+            <a href="https://www.linkedin.com/in/malhar-shirur-b53707285" target="_blank" rel="noreferrer">
+              LinkedIn <svg className="contact-link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg>
+            </a>
+          </div>
           <div><span className="eyebrow">Based in</span><p>Helsinki, Finland</p></div>
         </div>
       </section>

@@ -8,6 +8,7 @@ export interface ProjectDetail {
   description: string[];
   facts: ProjectFact[];
   gallery?: string[];
+  video?: { url: string; title: string };
 }
 
 // Narrative and technical details for each project detail page.
@@ -110,8 +111,11 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
     ],
     gallery: [
       "https://framerusercontent.com/images/8VAQ2od81eoSziJpxhUATCjGI.jpeg?width=2304&height=3072",
-      "https://i.ytimg.com/vi_webp/AflKGhzzFf8/sddefault.webp",
     ],
+    video: {
+      url: "https://www.youtube-nocookie.com/embed/AflKGhzzFf8?rel=0",
+      title: "Coat Hanger project video",
+    },
   },
   "peace-encaged": {
     summary: "Peace Encaged captures the idea that peace can exist even within imposed boundaries.",

@@ -538,8 +538,6 @@ body {
   pointer-events: auto;
   transition: background-color 180ms ease;
 }
-.project-edge-link-previous::after { content: "<"; }
-.project-edge-link-next::after { content: ">"; }
 .project-edge-link:hover, .project-edge-link:focus-visible { background: #d5ff00; }
 .project-edge-link-previous { left: 0; }
 .project-edge-link-next { right: 0; }
@@ -561,5 +559,4 @@ body {
   .project-description p { font-size: 14px; }
   .project-gallery, .project-gallery-column { gap: 8px; }
   .project-facts { gap: 18px 12px; }
-  .project-edge-link { width: 16px; }
 }

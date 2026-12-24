@@ -63,8 +63,12 @@ export function ProjectSwipeNavigation({
 
   return (
     <nav className="project-navigation" aria-label="Project navigation">
-      <Link className="project-edge-link project-edge-link-previous" href={previousHref} aria-label={`Previous project: ${previousTitle}`} />
-      <Link className="project-edge-link project-edge-link-next" href={nextHref} aria-label={`Next project: ${nextTitle}`} />
+      <Link className="project-edge-link project-edge-link-previous" href={previousHref} aria-label={`Previous project: ${previousTitle}`}>
+        <span aria-hidden="true">&lt;</span>
+      </Link>
+      <Link className="project-edge-link project-edge-link-next" href={nextHref} aria-label={`Next project: ${nextTitle}`}>
+        <span aria-hidden="true">&gt;</span>
+      </Link>
     </nav>
   );
 }

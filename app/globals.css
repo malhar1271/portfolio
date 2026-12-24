@@ -526,10 +526,20 @@ body {
   top: 0;
   bottom: 0;
   width: var(--project-edge-zone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
+  color: #0c0c0c;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
   pointer-events: auto;
   transition: background-color 180ms ease;
 }
+.project-edge-link-previous::after { content: "<"; }
+.project-edge-link-next::after { content: ">"; }
 .project-edge-link:hover, .project-edge-link:focus-visible { background: #d5ff00; }
 .project-edge-link-previous { left: 0; }
 .project-edge-link-next { right: 0; }

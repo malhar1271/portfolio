@@ -557,11 +557,12 @@ body {
   pointer-events: auto;
   transition: background-color 180ms ease;
 }
-.project-edge-chevron { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
-.project-edge-link:hover, .project-edge-link:focus-visible { background: #d5ff00; }
+.project-edge-chevron { box-sizing: content-box; width: 16px; height: 16px; padding: 6px; fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; transition: background-color 180ms ease; }
+.project-edge-link:hover .project-edge-chevron,
+.project-edge-link:focus-visible .project-edge-chevron { background: #d5ff00; }
 .project-edge-link-previous { left: 0; }
 .project-edge-link-next { right: 0; }
-.project-edge-link:focus-visible { outline: 2px solid #0c0c0c; outline-offset: -2px; }
+.project-edge-link:focus-visible .project-edge-chevron { outline: 1px solid #0c0c0c; outline-offset: 1px; }
 
 @media (max-width: 980px) {
   .site-page-project .site-content { padding-top: 48px; }

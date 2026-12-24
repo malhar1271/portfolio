@@ -3,73 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-interface ProjectItem {
-  id: string;
-  title: string;
-  alt: string;
-  href: string;
-  image: string;
-}
-
-const PROJECTS: ProjectItem[] = [
-  {
-    id: "versalite",
-    title: "Versa-Lite",
-    alt: "Versa-Lite",
-    href: "/work/versalite",
-    image:
-      "https://framerusercontent.com/images/Y8r9ofFJErzRWULRg0F7NvsnCgU.jpeg?width=392&height=560",
-  },
-  {
-    id: "cder",
-    title: "CD'er",
-    alt: "CD'er",
-    href: "/work/cd'er",
-    image:
-      "https://framerusercontent.com/images/FoYT023555xMkxCER3riLwhffY.jpeg?scale-down-to=1024&width=5472&height=3648",
-  },
-  {
-    id: "oakune",
-    title: "Ohakune",
-    alt: "Ohakune",
-    href: "/work/ohakune",
-    image:
-      "https://framerusercontent.com/images/g190fqjdjMhotQjJKP6T9pqAqHI.png?scale-down-to=1024&width=2289&height=1440",
-  },
-  {
-    id: "coat hanger",
-    title: "Coat Hanger",
-    alt: "Coat Hanger",
-    href: "/work/coat-hanger",
-    image:
-      "https://framerusercontent.com/images/8VAQ2od81eoSziJpxhUATCjGI.jpeg?scale-down-to=1024&width=2304&height=3072",
-  },
-  {
-    id: "peace encaged",
-    title: "Peace Encaged",
-    alt: "Peace Encaged",
-    href: "/work/peace-encaged",
-    image:
-      "https://framerusercontent.com/images/bD5Gf7o1I9r95pxrFsFzXvx63vE.jpeg?scale-down-to=1024&width=5159&height=3591",
-  },
-  {
-    id: "spotlight",
-    title: "Spotlight",
-    alt: "Spotlight",
-    href: "/work/spotlight",
-    image:
-      "https://framerusercontent.com/images/ZTXfPBTxUeiEScB09nfOcIoIu4.png?scale-down-to=1024&width=1232&height=1080",
-  },
-  {
-    id: "the reframe project",
-    title: "The Reframe Project",
-    alt: "The Reframe Project",
-    href: "/work/the-reframe-project",
-    image:
-      "https://framerusercontent.com/images/DalA4rIooA69bbj58wUt55plFKk.jpeg?scale-down-to=1024&width=1073&height=740",
-  },
-];
+import { PROJECTS } from "./projects";
 
 interface CarouselMetrics {
   previewWidth: number;

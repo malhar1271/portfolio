@@ -64,10 +64,14 @@ export function ProjectSwipeNavigation({
   return (
     <nav className="project-navigation" aria-label="Project navigation">
       <Link className="project-edge-link project-edge-link-previous" href={previousHref} aria-label={`Previous project: ${previousTitle}`}>
-        <span aria-hidden="true">&lt;</span>
+        <svg className="project-edge-chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 4-8 8 8 8" />
+        </svg>
       </Link>
       <Link className="project-edge-link project-edge-link-next" href={nextHref} aria-label={`Next project: ${nextTitle}`}>
-        <span aria-hidden="true">&gt;</span>
+        <svg className="project-edge-chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 4 8 8-8 8" />
+        </svg>
       </Link>
     </nav>
   );

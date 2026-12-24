@@ -534,7 +534,7 @@ body {
   pointer-events: auto;
   transition: background-color 180ms ease;
 }
-.project-edge-chevron { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.project-edge-chevron { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
 .project-edge-link:hover, .project-edge-link:focus-visible { background: #d5ff00; }
 .project-edge-link-previous { left: 0; }
 .project-edge-link-next { right: 0; }

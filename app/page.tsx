@@ -19,6 +19,7 @@ interface CarouselMetrics {
 export default function PortfolioRoulettePage() {
   const pathname = usePathname();
   const router = useRouter();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const [rotation, setRotation] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -515,7 +516,7 @@ const scale = 1 + centerProximity * 0.4;
           zIndex: 20,
           padding: metrics.isCompact ? "12px 14px" : "16px 24px",
           display: "grid",
-          gridTemplateColumns: "1fr auto 1fr",
+          gridTemplateColumns: metrics.isCompact ? "1fr auto" : "1fr auto 1fr",
           alignItems: "center",
           gap: "8px",
           pointerEvents: "none",
@@ -531,7 +532,7 @@ const scale = 1 + centerProximity * 0.4;
           aria-label="Primary navigation"
           style={{
             justifySelf: "center",
-            display: "flex",
+            display: metrics.isCompact ? "none" : "flex",
             alignItems: "center",
             gap: metrics.isCompact ? "4px" : "8px",
             pointerEvents: "auto",
@@ -551,7 +552,7 @@ const scale = 1 + centerProximity * 0.4;
         <div
           style={{
             justifySelf: "end",
-            display: "flex",
+            display: metrics.isCompact ? "none" : "flex",
             alignItems: "center",
             gap: metrics.isCompact ? "4px" : "8px",
             pointerEvents: "auto",
@@ -574,6 +575,68 @@ const scale = 1 + centerProximity * 0.4;
             Email
           </a>
         </div>
+        {metrics.isCompact && (
+          <button
+            type="button"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((open) => !open)}
+            style={{
+              justifySelf: "end",
+              pointerEvents: "auto",
+              display: "grid",
+              placeItems: "center",
+              width: "30px",
+              height: "30px",
+              padding: 0,
+              border: 0,
+              background: "#ededed",
+              color: "#0c0c0c",
+              cursor: "pointer",
+            }}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              style={{
+                width: "18px",
+                height: "18px",
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: 1.5,
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+                transform: isMenuOpen ? "rotate(180deg)" : undefined,
+              }}
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        )}
+        {metrics.isCompact && isMenuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            style={{
+              position: "absolute",
+              top: "calc(100% + 6px)",
+              right: "14px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "6px",
+              minWidth: "128px",
+              padding: "8px",
+              background: "rgba(255, 255, 255, 0.96)",
+              boxShadow: "0 5px 18px rgba(0, 0, 0, 0.12)",
+              pointerEvents: "auto",
+            }}
+          >
+            <Link className="nav-tab" href="/about" style={getTabStyle("/about")} onClick={() => setIsMenuOpen(false)}>About</Link>
+            <Link className="nav-tab" href="/work" style={getTabStyle("/work")} onClick={() => setIsMenuOpen(false)}>Work</Link>
+            <Link className="nav-tab" href="/contact" style={getTabStyle("/contact")} onClick={() => setIsMenuOpen(false)}>Contact</Link>
+            <a className="nav-tab" href="https://www.linkedin.com/in/malhar-shirur-b53707285" target="_blank" rel="noreferrer" style={getTabStyle("external-linkedin")}>Linkedin</a>
+            <a className="nav-tab" href="mailto:shirurmalhar@gmail.com" style={getTabStyle("external-email")}>Email</a>
+          </nav>
+        )}
       </header>
 
       {/* Main Locked 3D Roulette Viewport */}

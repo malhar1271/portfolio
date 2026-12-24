@@ -99,7 +99,7 @@ export default function PortfolioRoulettePage() {
       const thumbHeight = thumbWidth * 1.38;
 
       const radiusX = isCompact
-        ? Math.max(heroWidth * 0.46, vw * 0.48)
+        ? Math.max(heroWidth * 0.46, vw * 0.37)
         : Math.max(heroWidth * 0.46, (targetSpanW - orbitThumbWidth) / 2);
       setMetrics({
         previewWidth: heroWidth * 0.72,
@@ -107,8 +107,8 @@ export default function PortfolioRoulettePage() {
         thumbWidth,
         thumbHeight,
         radiusX,
-        maxCursorShiftX: vw * 0.17,
-        maxCursorShiftY: vh * 0.17,
+        maxCursorShiftX: vw * (isCompact ? 0.035 : 0.17),
+        maxCursorShiftY: vh * (isCompact ? 0.04 : 0.17),
         isCompact,
       });
     };

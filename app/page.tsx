@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { PROJECTS } from "./projects";
 
 interface CarouselMetrics {
@@ -18,6 +18,7 @@ interface CarouselMetrics {
 
 export default function PortfolioRoulettePage() {
   const pathname = usePathname();
+  const router = useRouter();
 
   const [rotation, setRotation] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -35,6 +36,7 @@ export default function PortfolioRoulettePage() {
   });
 
   const viewportRef = useRef<HTMLElement | null>(null);
+  const activePreviewRef = useRef<HTMLDivElement | null>(null);
   const rotationRef = useRef(0);
   const isDraggingRef = useRef(false);
   const dragStartX = useRef(0);
@@ -402,7 +404,18 @@ const scale = 1 + centerProximity * 0.4;
       return (
         <div
           key={`${layer}-${project.id}`}
-          onClick={() => spinToIndex(idx)}
+          onClick={(event: React.MouseEvent<HTMLDivElement>) => {
+            if (hasMovedRef.current) return;
+            const previewBounds = activePreviewRef.current?.getBoundingClientRect();
+            const clickOverPreview = previewBounds &&
+              event.clientX >= previewBounds.left &&
+              event.clientX <= previewBounds.right &&
+              event.clientY >= previewBounds.top &&
+              event.clientY <= previewBounds.bottom;
+
+            if (clickOverPreview) router.push(project.href);
+            else spinToIndex(idx);
+          }}
           style={{
             position: "absolute",
             left: "50%",
@@ -627,6 +640,7 @@ const scale = 1 + centerProximity * 0.4;
             }}
           >
             <div
+              ref={activePreviewRef}
               style={{
                 width: "100%",
                 aspectRatio: "0.86 / 1",

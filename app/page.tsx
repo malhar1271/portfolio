@@ -98,10 +98,9 @@ export default function PortfolioRoulettePage() {
       const thumbWidth = orbitThumbWidth * 0.7;
       const thumbHeight = thumbWidth * 1.38;
 
-      const radiusX = Math.max(
-        heroWidth * 0.46,
-        (targetSpanW - orbitThumbWidth) / 2
-      );
+      const radiusX = isCompact
+        ? Math.max(heroWidth * 0.46, vw * 0.48)
+        : Math.max(heroWidth * 0.46, (targetSpanW - orbitThumbWidth) / 2);
       setMetrics({
         previewWidth: heroWidth * 0.72,
         previewHeight: heroHeight * 0.72,
